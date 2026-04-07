@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Little Corner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #ffb3c6;
+      --peach:  #ffd6a5;
+      --mint:   #caffbf;
+      --sky:    #a0c4ff;
+      --lav:    #d4b8ff;
+      --cream:  #fffdf7;
+      --text:   #3d2c2c;
+      --muted:  #8a7070;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: white;
+      border-bottom: 2px dashed var(--pink);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: #e07090;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #e07090; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: var(--pink);
+      border-radius: 50%;
+      opacity: .25;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: var(--mint);
+      border-radius: 50%;
+      opacity: .25;
+    }
+    .hero-emoji { font-size: 4rem; display: block; margin-bottom: 1rem; animation: bounce 2s infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: #e07090;
+      line-height: 1.2;
+      margin-bottom: .8rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: .75rem 2rem;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .15s, opacity .15s;
+    }
+    .btn:hover { transform: scale(1.05); opacity: .9; }
+    .btn-primary { background: #e07090; color: white; }
+    .btn-ghost {
+      background: white;
+      color: #e07090;
+      border: 2px solid #e07090;
+      margin-left: .75rem;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.9rem;
+      color: #e07090;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-title span { font-size: 1.4rem; }
+
+    /* ── CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: transform .2s, border-color .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--pink); }
+    .card-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: .5rem; }
+    .card p  { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .card.pink  { background: #fff0f4; }
+    .card.mint  { background: #f0fff5; }
+    .card.sky   { background: #f0f6ff; }
+    .card.peach { background: #fff7f0; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: .4rem;
+      color: var(--pink);
+      margin: .5rem 0;
+    }
+
+    /* ── ABOUT ── */
+    .about-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .about-blob {
+      width: 200px; height: 200px;
+      background: linear-gradient(135deg, var(--pink), var(--lav));
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      flex-shrink: 0;
+      animation: morph 6s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+      50%      { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+    }
+    .about-text { max-width: 440px; }
+    .about-text h2 { font-family: 'Pacifico', cursive; font-size: 1.8rem; color: #e07090; margin-bottom: 1rem; }
+    .about-text p  { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+
+    /* ── TAGS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .tag {
+      padding: .3rem .9rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .tag.p { background: var(--pink);  color: #7a2040; }
+    .tag.m { background: var(--mint);  color: #1a5c30; }
+    .tag.s { background: var(--sky);   color: #1a3c6a; }
+    .tag.l { background: var(--lav);   color: #4a2c7a; }
+    .tag.e { background: var(--peach); color: #7a4010; }
+
+    /* ── GALLERY ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+    .gallery-item:hover { transform: scale(1.07) rotate(2deg); }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 540px;
+      margin: 0 auto;
+      box-shadow: 0 4px 30px rgba(0,0,0,.06);
+      border: 2px dashed var(--peach);
+    }
+    .contact-box p { color: var(--muted); text-align: center; margin-bottom: 1.5rem; }
+    .form-row { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row input, .form-row textarea {
+      width: 100%;
+      padding: .8rem 1.1rem;
+      border: 2px solid #f0e0e8;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+    }
+    .form-row input:focus, .form-row textarea:focus { border-color: #e07090; }
+    .form-row textarea { height: 110px; }
+    .form-row .btn { width: 100%; text-align: center; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: white;
+      border-top: 2px dashed var(--pink);
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: 3rem;
+    }
+    footer .heart { color: #e07090; }
+
+    /* ── SCROLL REVEAL (no JS) — fade in via intersection observer ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Sunny Days</span>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-emoji">🌸</span>
+    <h1>Hello, World!<br>Welcome Here</h1>
+    <p>A cozy little corner of the internet </p>
+    <a href="#about" class="btn btn-primary">Learn More</a>
+    <a href="#contact" class="btn btn-ghost">Say Hi</a>
+  </div>
+
+  <div class="divider">· · ✿ · ·</div>
+
+  <!-- FEATURES -->
+  <!-- <section class="section" id="features">
+    <h2 class="section-title"><span>✨</span> What's Inside</h2>
+    <div class="cards reveal">
+      <div class="card pink">
+        <span class="card-icon">🚀</span>
+        <h3>Terraform Deployed</h3>
+        <p>Spun up with Infrastructure as Code — reproducible, clean, and fast every time.</p>
+      </div>
+      <div class="card mint">
+        <span class="card-icon">🌿</span>
+        <h3>GitHub Source</h3>
+        <p>Code lives on GitHub and gets pulled fresh to the server on every deploy.</p>
+      </div>
+      <div class="card sky">
+        <span class="card-icon">☁️</span>
+        
+      </div>
+      <div class="card peach">
+        <span class="card-icon">🎀</span>
+        <h3>Just HTML & CSS</h3>
+        <p>No frameworks, no fuss — pure HTML and CSS, loading in a blink.</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- <div class="divider">· · ✿ · ·</div> -->
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <h2 class="section-title"><span>🌼</span> About Me</h2>
+    <div class="about-wrap reveal">
+      <div class="about-blob">🐱</div>
+      <div class="about-text">
+        <h2>Hi there!</h2>
+        <p>I'm learning cloud infrastructure and built this little site as a hands-on project. </p>
+        <p>This site is my playground for learning DevOps, cloud computing — one cute page at a time.</p>
+        <div class="tags">
+          <span class="tag p">Terraform</span>
+          <span class="tag m">AWS EC2</span>
+          <span class="tag l">GitHub</span>
+          <span class="tag e">HTML & CSS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">· · ✿ · ·</div>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <h2 class="section-title"><span>🎨</span> Little Gallery</h2>
+    <div class="gallery reveal">
+      <div class="gallery-item" style="background:#ffe0ec">🌸</div>
+      <div class="gallery-item" style="background:#d4f8e8">🌿</div>
+      <div class="gallery-item" style="background:#d0e8ff">🌊</div>
+      <div class="gallery-item" style="background:#fff3cc">🌻</div>
+      <div class="gallery-item" style="background:#ead4ff">🦋</div>
+      <div class="gallery-item" style="background:#ffe4cc">🍑</div>
+      <div class="gallery-item" style="background:#d4f8e8">🐸</div>
+      <div class="gallery-item" style="background:#ffe0ec">🍓</div>
+    </div>
+  </section>
+
+  <div class="divider">· · ✿ · ·</div>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <h2 class="section-title"><span>💌</span> Say Hello</h2>
+    <div class="contact-box reveal">
+      <p>Drop a message — I'd love to hear from you!</p>
+      <div class="form-row">
+        <input type="text"  placeholder="Your name 🌸" />
+        <input type="email" placeholder="Your email 💌" />
+        <textarea placeholder="Your message... ✨"></textarea>
+        <a href="#" class="btn btn-primary">Send Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    
+    <p style="margin-top:.4rem">© 2025 Sunny Days · Keep it cozy ✿</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
